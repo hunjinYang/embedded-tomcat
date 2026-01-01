@@ -427,6 +427,12 @@ public class StandardService extends LifecycleMBeanBase implements Service {
      */
     @Override
     protected void startInternal() throws LifecycleException {
+        /**
+         * 可以看到，先启动 Engine 组件，再启动 Mapper 监听器，最后再启动连接器
+         * 内层组件启动后才能对外提供服务，才能启动外层的连接器组件，
+         * Mapper也依赖容器组件，容器组件启动好了才能监听它们的变化
+         * 停止的顺序与启动的顺序相反
+         */
 
         if (log.isInfoEnabled()) {
             log.info(sm.getString("standardService.start.name", this.name));
@@ -448,8 +454,10 @@ public class StandardService extends LifecycleMBeanBase implements Service {
             }
         }
 
+        //3. 再启动 Mapper 监听器
         mapperListener.start();
 
+        //4. 最后启动连接器，连接器会启动它的子组件，比如 Endpoint
         // Start our defined Connectors second
         synchronized (connectorsLock) {
             for (Connector connector : connectors) {

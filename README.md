@@ -6,6 +6,10 @@
 ## 教程
 ### 第一步：引入 Maven 依赖
 我们需要在 pom.xml 中引入核心运行库、JSP 解析支持，以及日志桥接工具。日志对于观察 Lifecycle 状态切换和 Connector 的接收流程至关重要。
+
+注意：你可能会观察到对于`javax.servlet`我们定义的是`provided`，这是因为`Web`应用中的`lib`目录下
+不应该出现`Servlet API`或者`Tomcat`自身的`JAR`，这些`JAR`由我们内嵌的`Tomcat`负责提供。所以在
+`Maven`构建应用时，对`Servlet API`的依赖应该指定为`<scope>provided</scope>`
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
